@@ -1,0 +1,194 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0f0f11;
+  --surface: #1a1a1f;
+  --surface2: #24242b;
+  --border: #2e2e38;
+  --accent: #c8f060;
+  --accent2: #60c8f0;
+  --text: #f0f0f0;
+  --text-dim: #888;
+  --btn-num: #1f1f27;
+  --btn-op: #23232d;
+  --btn-clear: #2d2030;
+  --radius: 16px;
+  --shadow: 0 24px 64px rgba(0,0,0,0.6);
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Sans', sans-serif;
+  overflow: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(200,240,96,0.06) 0%, transparent 70%);
+  top: -100px; left: -100px;
+  pointer-events: none;
+}
+body::after {
+  content: '';
+  position: fixed;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(96,200,240,0.05) 0%, transparent 70%);
+  bottom: -100px; right: -100px;
+  pointer-events: none;
+}
+
+.calculator {
+  width: 360px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 24px;
+  box-shadow: var(--shadow), 0 0 0 1px rgba(255,255,255,0.03);
+  animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 12px;
+  padding-left: 2px;
+}
+
+.display {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.display .expression {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  color: var(--text-dim);
+  min-height: 18px;
+  word-break: break-all;
+  text-align: right;
+}
+
+.display .result {
+  font-family: 'Space Mono', monospace;
+  font-size: 36px;
+  color: var(--text);
+  word-break: break-all;
+  text-align: right;
+  transition: color 0.15s;
+}
+
+.display .result.error {
+  color: #f06060;
+  font-size: 22px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+button {
+  all: unset;
+  cursor: pointer;
+  border-radius: var(--radius);
+  font-family: 'Space Mono', monospace;
+  font-size: 16px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  background: var(--btn-num);
+  border: 1px solid var(--border);
+  transition: background 0.12s, transform 0.08s, box-shadow 0.12s;
+  user-select: none;
+  position: relative;
+  overflow: hidden;
+}
+
+button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: white;
+  opacity: 0;
+  transition: opacity 0.15s;
+  border-radius: inherit;
+}
+
+button:active::after { opacity: 0.07; }
+button:active { transform: scale(0.95); }
+
+button:hover {
+  background: var(--surface2);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+
+button.op {
+  background: var(--btn-op);
+  color: var(--accent2);
+  font-size: 20px;
+}
+button.op:hover { background: #2a2a36; }
+
+button.clear {
+  background: var(--btn-clear);
+  color: #f08060;
+  font-weight: 700;
+}
+button.clear:hover { background: #352030; }
+
+button.equals {
+  background: var(--accent);
+  color: #0f1a00;
+  font-size: 22px;
+  font-weight: 700;
+  border: none;
+  box-shadow: 0 4px 24px rgba(200,240,96,0.25);
+}
+button.equals:hover {
+  background: #d6f870;
+  box-shadow: 0 6px 32px rgba(200,240,96,0.4);
+}
+
+button.extra {
+  background: var(--btn-op);
+  color: var(--accent);
+  font-size: 13px;
+}
+button.extra:hover { background: #2a2a36; }
+
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20%      { transform: translateX(-6px); }
+  40%      { transform: translateX(6px); }
+  60%      { transform: translateX(-4px); }
+  80%      { transform: translateX(4px); }
+}
+.shake { animation: shake 0.35s ease; }
+
+
